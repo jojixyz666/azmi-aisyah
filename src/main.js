@@ -4,11 +4,8 @@ import { CONFIG } from './config.js';
 import { EditorialBirthdayScene } from './scene.js';
 import { RomanticMusicBox } from './audio.js';
 
-const STORAGE_KEY = 'ultah_uploaded_photos_v1';
-
 const musicBox = new RomanticMusicBox();
 let candlesBlown = false;
-let uploadedPhotos = loadStoredPhotos();
 
 // 1. Inisialisasi Smooth Scrolling (Lenis)
 const lenis = new Lenis({
@@ -48,50 +45,6 @@ const lightboxImg = document.getElementById('lightbox-img');
 const lightboxDate = document.getElementById('lightbox-date');
 const lightboxTitle = document.getElementById('lightbox-title');
 const lightboxNote = document.getElementById('lightbox-note');
-
-// Penyimpanan lokal untuk foto yang diunggah langsung dari browser
-function loadStoredPhotos() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-  } catch {
-    return {};
-  }
-}
-
-function saveStoredPhotos() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(uploadedPhotos));
-  } catch {
-    // Jika kuota localStorage penuh, foto tetap tampil selama sesi berlangsung
-  }
-}
-
-/**
- * Kompres foto secara lembut agar ringan, cepat dimuat, dan aman disimpan di localStorage
- */
-function compressImageFile(file, maxEdge = 1280) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onerror = reject;
-    reader.onload = () => {
-      const img = new Image();
-      img.onerror = reject;
-      img.onload = () => {
-        const ratio = Math.min(1, maxEdge / Math.max(img.width, img.height));
-        const w = Math.round(img.width * ratio);
-        const h = Math.round(img.height * ratio);
-        const c = document.createElement('canvas');
-        c.width = w;
-        c.height = h;
-        const ctx = c.getContext('2d');
-        ctx.drawImage(img, 0, 0, w, h);
-        resolve(c.toDataURL('image/jpeg', 0.84));
-      };
-      img.src = reader.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
 
 // 3. Mengisi konten teks, catatan, galeri foto, dan surat
 function hydrateContent() {
@@ -156,10 +109,6 @@ function hydrateContent() {
     `Dibuat khusus untuk ${CONFIG.namaPacar} — dengan penuh cinta.`;
 }
 
-function getPhotoSource(item) {
-  return uploadedPhotos[item.id] || item.src || '';
-}
-
 function renderGallery() {
   const galleryGrid = document.getElementById('gallery-grid');
   galleryGrid.innerHTML = '';
@@ -173,114 +122,13 @@ function renderGallery() {
     const frame = document.createElement('div');
     frame.className = `photo-frame ratio-${item.rasio || 'portrait'}`;
 
-    const fileInput = document.createElement('input');
-    fileInput.type = 'file';
-    fileInput.accept = 'image/*';
-    fileInput.className = 'photo-file-input';
-    fileInput.setAttribute('aria-label', `Unggah foto untuk ${item.judul}`);
-
-    const handleFileSelect = async (file) => {
-      if (!file || !file.type.startsWith('image/')) return;
-      try {
-        const dataUrl = await compressImageFile(file);
-        uploadedPhotos[item.id] = dataUrl;
-        saveStoredPhotos();
-        updateFrameContent();
-      } catch {
-        // Abaikan jika file tidak valid
-      }
-    };
-
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      handleFileSelect(file);
-      fileInput.value = '';
-    });
-
-    // Dukungan drag & drop foto langsung ke bingkai
-    card.addEventListener('dragover', (e) => {
-      e.preventDefault();
-      card.classList.add('drag-over');
-    });
-    card.addEventListener('dragleave', () => card.classList.remove('drag-over'));
-    card.addEventListener('drop', (e) => {
-      e.preventDefault();
-      card.classList.remove('drag-over');
-      const file = e.dataTransfer?.files?.[0];
-      handleFileSelect(file);
-    });
-
-    const renderPlaceholder = () => {
-      frame.innerHTML = '';
-      const empty = document.createElement('div');
-      empty.className = 'photo-placeholder';
-      empty.innerHTML = `
-        <div class="placeholder-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.4" />
-            <circle cx="9" cy="10.5" r="1.6" stroke="currentColor" stroke-width="1.4" />
-            <path d="M5.5 17L10.5 12.5L13.5 15.2L16 13L19 16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-        <span class="placeholder-label">Slot Foto ${idx + 1}</span>
-        <span class="placeholder-sub">Simpan di public/photos/${item.id}.jpg atau pilih langsung dari perangkatmu</span>
-        <button type="button" class="placeholder-btn">Pilih Foto</button>
-      `;
-      empty.addEventListener('click', () => fileInput.click());
-      frame.appendChild(empty);
-    };
-
-    const updateFrameContent = () => {
-      const src = getPhotoSource(item);
-      frame.innerHTML = '';
-
-      if (src) {
-        const img = document.createElement('img');
-        img.className = 'photo-img';
-        img.src = src;
-        img.alt = item.judul;
-        img.loading = 'lazy';
-        img.addEventListener('click', () => openLightbox(item, src));
-        img.addEventListener('error', () => {
-          // Jika file static belum ditaruh di public/photos/, tampilkan placeholder rapi
-          renderPlaceholder();
-        });
-        frame.appendChild(img);
-
-        const tools = document.createElement('div');
-        tools.className = 'photo-tools';
-
-        const btnChange = document.createElement('button');
-        btnChange.type = 'button';
-        btnChange.className = 'photo-tool-btn';
-        btnChange.textContent = 'Ganti Foto';
-        btnChange.addEventListener('click', (e) => {
-          e.stopPropagation();
-          fileInput.click();
-        });
-        tools.appendChild(btnChange);
-
-        if (uploadedPhotos[item.id]) {
-          const btnReset = document.createElement('button');
-          btnReset.type = 'button';
-          btnReset.className = 'photo-tool-btn';
-          btnReset.textContent = 'Hapus';
-          btnReset.addEventListener('click', (e) => {
-            e.stopPropagation();
-            delete uploadedPhotos[item.id];
-            saveStoredPhotos();
-            updateFrameContent();
-          });
-          tools.appendChild(btnReset);
-        }
-
-        frame.appendChild(tools);
-      } else {
-        renderPlaceholder();
-      }
-    };
-
-    updateFrameContent();
+    const img = document.createElement('img');
+    img.className = 'photo-img';
+    img.src = item.src;
+    img.alt = item.judul;
+    img.loading = 'lazy';
+    img.addEventListener('click', () => openLightbox(item, item.src));
+    frame.appendChild(img);
 
     const meta = document.createElement('figcaption');
     meta.className = 'photo-meta';
@@ -296,7 +144,6 @@ function renderGallery() {
     meta.querySelector('.photo-note').textContent = item.catatan;
 
     card.appendChild(frame);
-    card.appendChild(fileInput);
     card.appendChild(meta);
     galleryGrid.appendChild(card);
   });

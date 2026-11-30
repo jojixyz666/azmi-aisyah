@@ -53,7 +53,7 @@ export const CONFIG = {
   galeriEyebrow: 'Arsip Kenangan',
   galeriJudul: 'Potongan waktu yang ingin selalu kuingat.',
   galeriDeskripsi:
-    'Klik bingkai foto untuk melihat lebih dekat, atau unggah langsung foto kenangan kita di setiap slot.',
+    'Klik setiap bingkai foto untuk melihat kenangan kita lebih dekat.',
 
   /**
    * Slot Foto Kenangan (Custom Images)
