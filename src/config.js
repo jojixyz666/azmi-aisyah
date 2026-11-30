@@ -14,7 +14,7 @@
 const params = new URLSearchParams(window.location.search);
 
 export const CONFIG = {
-  namaPacar: params.get('to') || 'Aisyah',
+  namaPacar: params.get('to') || 'Tunanganku',
   namaPengirim: params.get('from') || 'Azmi',
   usia: params.get('age') || '',
   tanggalSpesial: 'Hari Istimewamu',
