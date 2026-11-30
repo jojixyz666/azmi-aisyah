@@ -57,43 +57,40 @@ export const CONFIG = {
 
   /**
    * Slot Foto Kenangan (Custom Images)
-   * Cukup simpan fotomu di folder `public/photos/` dengan nama:
-   *   foto-1.jpg, foto-2.jpg, foto-3.jpg, foto-4.jpg
-   * (Atau ubah `src` di bawah sesuai nama file fotomu, bisa .jpg / .png / .webp)
-   * Jika file belum ada, bingkai akan menampilkan placeholder rapi & bisa langsung upload dari browser.
+   * Foto diambil dari folder `public/photos/`
    */
   galeriFoto: [
     {
       id: 'foto-1',
-      src: './photos/foto-1.jpg',
+      src: './photos/IMG_0139.PNG',
       judul: 'Senyum Favoritku',
       tanggal: 'Kenangan 01',
       catatan: 'Satu potret sederhana yang selalu berhasil membuat hariku jauh lebih ringan.',
-      rasio: 'portrait', // 'portrait' | 'landscape' | 'square'
+      rasio: 'portrait', // 4:5 portrait
     },
     {
       id: 'foto-2',
-      src: './photos/foto-2.jpg',
+      src: './photos/IMG_1675.JPG.jpeg',
       judul: 'Sore yang Tenang',
       tanggal: 'Kenangan 02',
       catatan: 'Waktu seolah berjalan lebih pelan setiap kali kita menghabiskan sore berdua.',
-      rasio: 'landscape',
+      rasio: 'tall', // 3:4 portrait
     },
     {
       id: 'foto-3',
-      src: './photos/foto-3.jpg',
+      src: './photos/IMG_7863.JPG.jpeg',
       judul: 'Tawa Tanpa Rencana',
       tanggal: 'Kenangan 03',
       catatan: 'Momen spontan yang tidak sempurna di kamera, tapi selalu sempurna di ingatan.',
-      rasio: 'square',
+      rasio: 'tall', // 3:4 portrait
     },
     {
       id: 'foto-4',
-      src: './photos/foto-4.jpg',
+      src: './photos/IMG_9181.JPG.jpeg',
       judul: 'Langkah Berdampingan',
       tanggal: 'Kenangan 04',
       catatan: 'Terima kasih sudah selalu berjalan di sisiku, di hari cerah maupun saat hujan turun.',
-      rasio: 'portrait',
+      rasio: 'portrait', // 4:5 portrait
     },
   ],
 
