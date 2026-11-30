@@ -15,7 +15,7 @@ const params = new URLSearchParams(window.location.search);
 
 export const CONFIG = {
   namaPacar: params.get('to') || 'Aisyah',
-  namaPengirim: params.get('from') || 'Kekasihmu',
+  namaPengirim: params.get('from') || 'Azmi',
   usia: params.get('age') || '',
   tanggalSpesial: 'Hari Istimewamu',
 
@@ -63,33 +63,37 @@ export const CONFIG = {
     {
       id: 'foto-1',
       src: './photos/IMG_0139.PNG',
-      judul: 'Senyum Favoritku',
-      tanggal: 'Kenangan 01',
-      catatan: 'Satu potret sederhana yang selalu berhasil membuat hariku jauh lebih ringan.',
+      judul: 'Hari yang Penuh Bangga',
+      tanggal: 'Hari Wisuda',
+      catatan:
+        'Melihatmu berdiri anggun membawa buket bunga di hari kelulusanmu adalah salah satu momen yang paling membuatku bangga padamu.',
       rasio: 'portrait', // 4:5 portrait
     },
     {
       id: 'foto-2',
       src: './photos/IMG_1675.JPG.jpeg',
-      judul: 'Sore yang Tenang',
-      tanggal: 'Kenangan 02',
-      catatan: 'Waktu seolah berjalan lebih pelan setiap kali kita menghabiskan sore berdua.',
+      judul: 'Meja Penuh Cerita',
+      tanggal: 'Makan Malam Berdua',
+      catatan:
+        'Hidangan selezat apa pun selalu terasa jauh lebih nikmat saat dinikmati sambil melihat senyum hangatmu di seberang meja.',
       rasio: 'tall', // 3:4 portrait
     },
     {
       id: 'foto-3',
       src: './photos/IMG_7863.JPG.jpeg',
-      judul: 'Tawa Tanpa Rencana',
-      tanggal: 'Kenangan 03',
-      catatan: 'Momen spontan yang tidak sempurna di kamera, tapi selalu sempurna di ingatan.',
+      judul: 'Senyum yang Selalu Kurindukan',
+      tanggal: 'Potret Favorit',
+      catatan:
+        'Satu tatapan hangat dan senyum tulus dari dekat yang selalu cukup untuk membuat hariku terasa tenang.',
       rasio: 'tall', // 3:4 portrait
     },
     {
       id: 'foto-4',
       src: './photos/IMG_9181.JPG.jpeg',
-      judul: 'Langkah Berdampingan',
-      tanggal: 'Kenangan 04',
-      catatan: 'Terima kasih sudah selalu berjalan di sisiku, di hari cerah maupun saat hujan turun.',
+      judul: 'Si Hebat di Sela Kesibukan',
+      tanggal: 'Profesi Bidan',
+      catatan:
+        'Di tengah padatnya pendidikan profesi bidanmu, gaya manis dan semangatmu selalu jadi alasan aku makin kagum dan sayang padamu.',
       rasio: 'portrait', // 4:5 portrait
     },
   ],
