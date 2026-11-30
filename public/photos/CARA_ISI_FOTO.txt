@@ -1,0 +1,12 @@
+Cara menambahkan foto kenangan permanen untuk web statis:
+
+1. Letakkan file foto kamu di folder ini (`public/photos/`), misalnya:
+   - foto-1.jpg
+   - foto-2.jpg
+   - foto-3.jpg
+   - foto-4.jpg
+
+2. Buka file `src/config.js`, lalu ubah bagian `galeriFoto`:
+   src: './photos/foto-1.jpg',
+
+3. Jalankan `npm run build` untuk menghasilkan web statis di folder `dist/`.
